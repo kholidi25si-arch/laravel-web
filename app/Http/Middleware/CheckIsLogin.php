@@ -18,7 +18,7 @@ class CheckIsLogin
         if (!Auth::check()) {
             return redirect()
                 ->route('login')
-                ->with('login_error', 'Silahkan login terlebih dahulu!');
+                ->with('error', 'Silahkan login terlebih dahulu!');
         }
 
         return $next($request);

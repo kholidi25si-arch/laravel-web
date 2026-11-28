@@ -50,7 +50,7 @@
                       <td>{{ $item->name }}</td>
                       <td>{{ $item->username }}</td>
                       <td>{{ $item->email }}</td>
-                      <td><span class="badge {{ $item->role === 'Super Admin' ? 'bg-danger' : 'bg-primary' }}">{{ $item->role }}</span></td>
+                      <td><span class="badge {{ $item->role === 'Admin' ? 'bg-danger' : 'bg-primary' }}">{{ $item->role }}</span></td>
                       <td class="text-nowrap">
                         <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm">
                           <i class="bi bi-pencil-square me-1"></i> Edit

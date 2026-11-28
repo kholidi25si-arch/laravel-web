@@ -12,18 +12,21 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     * Akun Admin pertama dibuat lewat seeder.
      * Dicari berdasarkan username (unik), password di-hash otomatis oleh cast 'hashed'.
      */
     public function run(): void
     {
         User::updateOrCreate(
             ['username' => 'admin'],
-            ['name' => 'Admin', 'email' => 'admin@email.com', 'password' => 'password123', 'role' => 'Super Admin']
+            ['name' => 'Admin', 'email' => 'admin@email.com',
+            'password' => 'password123', 'role' => 'Admin']
         );
 
         User::updateOrCreate(
-            ['username' => 'mitra'],
-            ['name' => 'Mitra KHP', 'email' => 'mitra@gmail.com', 'password' => 'password123', 'role' => 'mitra']
+            ['username' => 'pemilik'],
+            ['name' => 'Pemilik Hewan', 'email' => 'pemilik@gmail.com',
+            'password' => 'password123', 'role' => 'Pemilik Hewan']
         );
     }
 }

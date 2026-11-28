@@ -34,13 +34,13 @@ Route::middleware(['checkislogin'])->group(function () {
 
     Route::prefix('admin')->group(function () {
 
-        // Hanya Super Admin: kelola data user
-        Route::middleware(['checkrole:Super Admin'])->group(function () {
+        // Hanya Admin: kelola data user
+        Route::middleware(['checkrole:Admin'])->group(function () {
             Route::resource('user', UserController::class);
         });
 
-        // Super Admin dan mitra: data klinik
-        Route::middleware(['checkrole:Super Admin,mitra'])->group(function () {
+        // Admin dan Pemilik Hewan: data klinik
+        Route::middleware(['checkrole:Admin,Pemilik Hewan'])->group(function () {
             Route::resource('pasien-hewan', PasienHewanController::class);
             Route::resource('layanan-klinik', LayananKlinikController::class);
             Route::resource('dokter', DokterController::class);

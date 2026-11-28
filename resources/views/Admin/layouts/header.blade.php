@@ -21,7 +21,7 @@
           <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
             <li class="dropdown-header">Quick Action Shortcuts</li>
             <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-plus"></i> New Invoice</a></li>
-            @if (auth()->user()->role === 'Super Admin')
+            @if (auth()->user()->role === 'Admin')
             <li><a class="dropdown-item" href="{{ route('user.create') }}"><i class="bi bi-person-plus"></i> New User</a></li>
             @endif
             <li><a class="dropdown-item" href="#"><i class="bi bi-box-seam"></i> New Product</a></li>
@@ -103,7 +103,7 @@
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
             <img src="{{ asset('AdminAssets/images/Logo.png') }}" alt="Profile Image" class="navbar-profile-img">
-            <span class="navbar-profile-name d-none d-md-inline">{{ Auth::user()->name }}</span>
+            <span class="navbar-profile-name d-none d-md-inline">{{ Auth::user()->name }} ({{ Auth::user()->role }})</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">

@@ -18,7 +18,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /** Daftar role yang tersedia (dipakai validasi, form, dan middleware CheckRole). */
-    public const ROLES = ['Super Admin', 'mitra'];
+    public const ROLES = ['Admin', 'Pemilik Hewan'];
 
     /**
      * Get the attributes that should be cast.

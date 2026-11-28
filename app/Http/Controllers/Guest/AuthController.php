@@ -80,7 +80,7 @@ class AuthController extends Controller
             'username' => $request->username,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
-            'role'     => 'mitra', // user yang mendaftar sendiri otomatis berperan mitra
+            'role'     => 'Pemilik Hewan', // user yang mendaftar sendiri otomatis berperan Pemilik Hewan
         ]);
 
         return redirect()->route('login')

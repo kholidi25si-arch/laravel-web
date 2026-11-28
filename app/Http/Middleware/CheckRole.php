@@ -10,7 +10,7 @@ class CheckRole
 {
     /**
      * Hanya pengguna dengan role tertentu yang boleh lanjut.
-     * Pemakaian di route: ->middleware('checkrole:Super Admin,mitra')
+     * Pemakaian di route: ->middleware('checkrole:Admin,Pemilik Hewan')
      * Role tidak cocok -> Error 403.
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
