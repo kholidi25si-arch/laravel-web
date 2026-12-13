@@ -13,6 +13,10 @@
       </div>
     </div>
 
+    @if (session('error'))
+      <div class="alert alert-warning" role="alert">{{ session('error') }}</div>
+    @endif
+
     @if (session('success'))
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         {{ session('success') }}
@@ -36,6 +40,7 @@
                 <th class="border-0">Tanggal Lahir</th>
                 <th class="border-0">Nama Pemilik</th>
                 <th class="border-0">No. HP Pemilik</th>
+                <th class="border-0">Email Pemilik</th>
                     <th class="border-0">Status</th>
                     <th class="border-0">Action</th>
                   </tr>
@@ -51,6 +56,7 @@
                       <td>{{ $item->tanggal_lahir }}</td>
                       <td>{{ $item->nama_pemilik }}</td>
                       <td>{{ $item->no_hp_pemilik }}</td>
+                      <td>{{ $item->email_pemilik ?? '-' }}</td>
                       <td>
                         @if ($item->status == 'Rawat Jalan')
                           <span class="badge bg-success">Rawat Jalan</span>
@@ -74,7 +80,7 @@
                     </tr>
                   @empty
                     <tr>
-                      <td colspan="10" class="text-center text-muted py-4">Belum ada data.</td>
+                      <td colspan="11" class="text-center text-muted py-4">Belum ada data.</td>
                     </tr>
                   @endforelse
                 </tbody>

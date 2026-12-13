@@ -12,6 +12,10 @@
                         <h1 class="display-5">Buat Akun Baru</h1>
                     </div>
 
+                    @if (session('error'))
+                        <div class="alert alert-warning" role="alert">{{ session('error') }}</div>
+                    @endif
+
                     <div class="bg-light rounded p-5">
                         <form action="{{ route('register.store') }}" method="POST">
                             @csrf

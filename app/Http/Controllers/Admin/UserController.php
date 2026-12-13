@@ -72,7 +72,14 @@ class UserController extends Controller
         $data['password'] = Hash::make($request->password);
         $data['role'] = $request->role;
 
-        User::create($data);
+        $user = User::create($data);
+
+        // Kirim email selamat datang berisi link reset password
+        if (! $user->kirimEmailSelamatDatang()) {
+            return redirect()->route('user.index')
+                ->with('success', 'Penambahan Data Berhasil!')
+                ->with('error', 'Email gagal dikirim. Periksa konfigurasi MAIL di file .env.');
+        }
 
         return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
     }

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\Guest\GuestController;
 use App\Http\Controllers\Guest\AuthController;
+use App\Http\Controllers\Guest\PasswordResetController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\PasienHewanController;
 use App\Http\Controllers\Admin\LayananKlinikController;
@@ -21,6 +22,14 @@ Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
+// Login With Google
+Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])->name('redirect.google');
+Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
+
+// Reset password (link dikirim lewat email saat registrasi)
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('checkislogin')

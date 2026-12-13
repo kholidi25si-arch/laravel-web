@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PasienHewan;
+use App\Notifications\PasienRawatInap;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 
 class PasienHewanController extends Controller
@@ -19,6 +21,7 @@ class PasienHewanController extends Controller
             'tanggal_lahir' => 'required|date',
             'nama_pemilik' => 'required|max:100',
             'no_hp_pemilik' => 'required|numeric',
+            'email_pemilik' => 'nullable|required_if:status,Rawat Inap|email|max:100',
             'status' => 'required|in:Rawat Jalan,Rawat Inap',
         ];
     }
@@ -27,6 +30,8 @@ class PasienHewanController extends Controller
     {
         return [
             'required' => ':attribute wajib diisi.',
+            'required_if' => ':attribute wajib diisi jika status Rawat Inap.',
+            'email'    => ':attribute harus berupa alamat email yang valid.',
             'numeric'  => ':attribute harus berupa angka.',
             'integer'  => ':attribute harus berupa bilangan bulat.',
             'date'     => ':attribute harus berupa tanggal yang valid.',
@@ -46,8 +51,26 @@ class PasienHewanController extends Controller
             'tanggal_lahir' => 'Tanggal Lahir',
             'nama_pemilik' => 'Nama Pemilik',
             'no_hp_pemilik' => 'No. HP Pemilik',
+            'email_pemilik' => 'Email Pemilik',
             'status' => 'Status',
         ];
+    }
+
+    /**
+     * Kirim email ke pemilik hewan yang masuk Rawat Inap.
+     */
+    private function kirimEmailRawatInap(PasienHewan $pasien): bool
+    {
+        try {
+            Notification::route('mail', $pasien->email_pemilik)
+                ->notify(new PasienRawatInap($pasien));
+
+            return true;
+        } catch (\Throwable $e) {
+            report($e);
+
+            return false;
+        }
     }
 
     /**
@@ -84,10 +107,18 @@ class PasienHewanController extends Controller
         $data['nama_pemilik'] = $request->nama_pemilik;
         $data['no_hp_pemilik'] = $request->no_hp_pemilik;
         $data['status'] = $request->status;
+        $data['email_pemilik'] = $request->email_pemilik;
 
-        PasienHewan::create($data);
+        $pasien = PasienHewan::create($data);
 
-        return redirect()->route('pasien-hewan.index')->with('success', 'Penambahan Data Berhasil!');
+        $redirect = redirect()->route('pasien-hewan.index')->with('success', 'Penambahan Data Berhasil!');
+
+        // Kondisi custom: pasien baru langsung Rawat Inap
+        if ($pasien->status === 'Rawat Inap' && ! $this->kirimEmailRawatInap($pasien)) {
+            $redirect->with('error', 'Email ke pemilik gagal dikirim. Periksa konfigurasi MAIL di file .env.');
+        }
+
+        return $redirect;
     }
 
     /**
@@ -124,10 +155,20 @@ class PasienHewanController extends Controller
         $data['nama_pemilik'] = $request->nama_pemilik;
         $data['no_hp_pemilik'] = $request->no_hp_pemilik;
         $data['status'] = $request->status;
+        $data['email_pemilik'] = $request->email_pemilik;
 
         $dataPasien->update($data);
 
-        return redirect()->route('pasien-hewan.index')->with('success', 'Perubahan Data Berhasil!');
+        $redirect = redirect()->route('pasien-hewan.index')->with('success', 'Perubahan Data Berhasil!');
+
+        // Kondisi custom: status berubah menjadi Rawat Inap (atau email pemilik diganti saat Rawat Inap)
+        if ($dataPasien->status === 'Rawat Inap'
+            && $dataPasien->wasChanged(['status', 'email_pemilik'])
+            && ! $this->kirimEmailRawatInap($dataPasien)) {
+            $redirect->with('error', 'Email ke pemilik gagal dikirim. Periksa konfigurasi MAIL di file .env.');
+        }
+
+        return $redirect;
     }
 
     /**

@@ -48,6 +48,9 @@
                                 @enderror
                             </div>
                             <button type="submit" class="btn btn-primary w-100 py-3">Login</button>
+                            <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100 py-3 mt-3">
+                                <i class="fab fa-google me-2"></i> Login with Google
+                            </a>
                             <p class="text-center mt-4 mb-0">Belum punya akun?
                                 <a href="{{ route('register') }}">Register</a></p>
                         </form>

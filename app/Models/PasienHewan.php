@@ -18,6 +18,7 @@ class PasienHewan extends Model
         'tanggal_lahir',
         'nama_pemilik',
         'no_hp_pemilik',
+        'email_pemilik',
         'status',
     ];
 }

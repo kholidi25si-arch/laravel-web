@@ -74,6 +74,12 @@
                 @error('no_hp_pemilik')<div class="invalid-feedback">{{ $message }}</div>@enderror
               </div>
               <div class="col-md-6 mb-3">
+                <label for="email_pemilik" class="form-label">Email Pemilik</label>
+                <input type="email" id="email_pemilik" name="email_pemilik" class="form-control @error('email_pemilik') is-invalid @enderror" value="{{ old('email_pemilik') }}">
+                <div class="form-text">Wajib diisi jika status Rawat Inap (untuk notifikasi email).</div>
+                @error('email_pemilik')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+              </div>
+              <div class="col-md-6 mb-3">
                 <label for="status" class="form-label">Status</label>
                 <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required>
                   <option value="Rawat Jalan" {{ old('status', 'Rawat Jalan') == 'Rawat Jalan' ? 'selected' : '' }}>Rawat Jalan</option>

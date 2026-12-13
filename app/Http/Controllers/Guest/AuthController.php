@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -75,7 +76,7 @@ class AuthController extends Controller
             'password' => 'Password',
         ]);
 
-        User::create([
+        $user = User::create([
             'name'     => $request->name,
             'username' => $request->username,
             'email'    => $request->email,
@@ -83,8 +84,50 @@ class AuthController extends Controller
             'role'     => 'Pemilik Hewan', // user yang mendaftar sendiri otomatis berperan Pemilik Hewan
         ]);
 
+        // Kirim email selamat datang berisi link reset password
+        if (! $user->kirimEmailSelamatDatang()) {
+            return redirect()->route('login')
+                ->with('success', 'Registrasi berhasil. Silakan login.')
+                ->with('error', 'Email gagal dikirim. Periksa konfigurasi MAIL di file .env.');
+        }
+
         return redirect()->route('login')
-            ->with('success', 'Registrasi berhasil. Silakan login.');
+            ->with('success', 'Registrasi berhasil. Silakan login, link reset password sudah dikirim ke email Anda.');
+    }
+
+    // Arahkan ke halaman login Google (GET /auth/redirect-google)
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    // Callback dari Google (GET /google/callback)
+    public function handleGoogleCallback(Request $request)
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->route('login')->with('error', 'Login dengan Google gagal. Silakan coba lagi.');
+        }
+
+        // Cocokkan email Google dengan data di tabel users
+        $user = User::where('email', $googleUser->getEmail())->first();
+
+        // Belum terdaftar: arahkan ke Register dengan nama & email terisi
+        if (! $user) {
+            return redirect()->route('register')
+                ->withInput(['name' => $googleUser->getName(), 'email' => $googleUser->getEmail()])
+                ->with('error', 'Email Google Anda belum terdaftar. Silakan lengkapi registrasi.');
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        session(['last_login' => now()->timezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB']);
+
+        return redirect()->route('admin.dashboard')
+            ->with('success', 'Login berhasil. Selamat datang, ' . $user->name . '!');
     }
 
     // Logout (POST /logout)

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\WelcomeUser;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -19,6 +20,23 @@ class User extends Authenticatable
 
     /** Daftar role yang tersedia (dipakai validasi, form, dan middleware CheckRole). */
     public const ROLES = ['Admin', 'Pemilik Hewan'];
+
+    /**
+     * Kirim email selamat datang + link reset password.
+     * Mengembalikan false jika gagal, supaya registrasi tidak ikut error.
+     */
+    public function kirimEmailSelamatDatang(): bool
+    {
+        try {
+            $this->notify(new WelcomeUser());
+
+            return true;
+        } catch (\Throwable $e) {
+            report($e);
+
+            return false;
+        }
+    }
 
     /**
      * Get the attributes that should be cast.
