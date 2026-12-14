@@ -47,6 +47,9 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
+                            <div class="text-end mb-3">
+                                <a href="{{ route('password.request') }}">Lupa Password?</a>
+                            </div>
                             <button type="submit" class="btn btn-primary w-100 py-3">Login</button>
                             <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100 py-3 mt-3">
                                 <i class="fab fa-google me-2"></i> Login with Google

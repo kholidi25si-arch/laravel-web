@@ -27,7 +27,13 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.st
 Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])->name('redirect.google');
 Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
 
-// Reset password (link dikirim lewat email saat registrasi)
+// Forgot password (kirim link reset lewat email, maksimal 3x per menit)
+Route::get('/forgot-password', [PasswordResetController::class, 'create'])->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'store'])
+    ->middleware('throttle:3,1')
+    ->name('password.email');
+
+// Reset password (link dikirim lewat email saat registrasi / lupa password)
 Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
 Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
 
