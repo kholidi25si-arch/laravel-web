@@ -47,7 +47,10 @@
                   @forelse ($dataUser as $item)
                     <tr>
                       <td>{{ $loop->iteration }}</td>
-                      <td>{{ $item->name }}</td>
+                      <td>
+                        <img src="{{ $item->profile_picture ? asset('storage/' . $item->profile_picture) : asset('AdminAssets/images/Logo.png') }}" alt="" width="36" height="36" class="rounded-circle me-2" style="object-fit:cover">
+                        {{ $item->name }}
+                      </td>
                       <td>{{ $item->username }}</td>
                       <td>{{ $item->email }}</td>
                       <td><span class="badge {{ $item->role === 'Admin' ? 'bg-danger' : 'bg-primary' }}">{{ $item->role }}</span></td>

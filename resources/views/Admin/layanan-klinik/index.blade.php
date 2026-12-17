@@ -29,6 +29,7 @@
                 <thead class="table-light">
                   <tr>
                     <th class="border-0">No</th>
+                <th class="border-0">Gambar</th>
                 <th class="border-0">Nama Layanan</th>
                 <th class="border-0">Deskripsi</th>
                 <th class="border-0">Harga (Rp)</th>
@@ -41,6 +42,13 @@
                   @forelse ($dataLayanan as $item)
                     <tr>
                       <td>{{ $loop->iteration }}</td>
+                      <td class="text-nowrap">
+                        @forelse ($item->images as $gambar)
+                          <img src="{{ asset('storage/' . $gambar->path) }}" alt="" width="45" height="45" class="rounded" style="object-fit:cover">
+                        @empty
+                          -
+                        @endforelse
+                      </td>
                       <td>{{ $item->nama_layanan }}</td>
                       <td>{{ \Illuminate\Support\Str::limit($item->deskripsi, 50) }}</td>
                       <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
@@ -68,7 +76,7 @@
                     </tr>
                   @empty
                     <tr>
-                      <td colspan="7" class="text-center text-muted py-4">Belum ada data.</td>
+                      <td colspan="8" class="text-center text-muted py-4">Belum ada data.</td>
                     </tr>
                   @endforelse
                 </tbody>

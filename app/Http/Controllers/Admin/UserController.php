@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -21,6 +22,9 @@ class UserController extends Controller
             'max'        => ':attribute maksimal :max karakter.',
             'min'        => ':attribute minimal :min karakter.',
             'in'         => ':attribute yang dipilih tidak valid.',
+            'image'      => ':attribute harus berupa gambar.',
+            'mimes'      => ':attribute harus berformat :values.',
+            'uploaded'   => ':attribute gagal diupload (file terlalu besar).',
             'alpha_dash' => ':attribute hanya boleh huruf, angka, strip, dan underscore.',
         ];
     }
@@ -33,6 +37,7 @@ class UserController extends Controller
             'email'    => 'Email',
             'password' => 'Password',
             'role'     => 'Role',
+            'profile_picture' => 'Foto Profil',
         ];
     }
 
@@ -115,6 +120,7 @@ class UserController extends Controller
             'email'    => 'required|email|unique:users,email,' . $user->id,
             'password' => 'nullable|min:8|confirmed',
             'role'     => ['required', Rule::in(User::ROLES)],
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->messages(), $this->attributes());
 
         $data['name'] = $request->name;
@@ -126,7 +132,19 @@ class UserController extends Controller
             $data['password'] = Hash::make($request->password);
         }
 
+        // Upload single file: simpan foto baru, lalu hapus foto lama
+        $fotoLama = $user->profile_picture;
+
+        if ($request->hasFile('profile_picture')) {
+            $data['profile_picture'] = $request->file('profile_picture')->store('profile_pictures', 'public');
+        }
+
         $user->update($data);
+
+        if ($fotoLama && isset($data['profile_picture'])) {
+            Storage::disk('public')->delete($fotoLama);
+        }
+
         return redirect()->route('user.index')->with('success', 'Perubahan Data Berhasil!');
     }
 
@@ -137,6 +155,10 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         $user->delete();
+
+        if ($user->profile_picture) {
+            Storage::disk('public')->delete($user->profile_picture);
+        }
 
         return redirect()->route('user.index')->with('success', 'Data Berhasil Dihapus!');
     }

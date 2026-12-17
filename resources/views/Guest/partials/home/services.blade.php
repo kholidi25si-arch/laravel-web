@@ -6,90 +6,34 @@
                 <h1 class="display-4">Excellent Medical Services</h1>
             </div>
             <div class="row g-5">
+                @forelse ($dataLayanan as $layanan)
                 <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-user-md text-white"></i>
+                    <div class="bg-light rounded text-center h-100 overflow-hidden">
+                        @if ($layanan->images->isNotEmpty())
+                            <div id="layanan{{ $layanan->layanan_id }}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    @foreach ($layanan->images as $gambar)
+                                        <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+                                            <img src="{{ asset('storage/' . $gambar->path) }}" alt="{{ $layanan->nama_layanan }}" class="d-block w-100" style="height:220px;object-fit:cover">
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @if ($layanan->images->count() > 1)
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#layanan{{ $layanan->layanan_id }}" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#layanan{{ $layanan->layanan_id }}" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                                @endif
+                            </div>
+                        @endif
+                        <div class="p-4">
+                            <h4 class="mb-3">{{ $layanan->nama_layanan }}</h4>
+                            <p>{{ $layanan->deskripsi }}</p>
+                            <h5 class="text-primary mb-0">Rp {{ number_format($layanan->harga, 0, ',', '.') }}</h5>
                         </div>
-                        <h4 class="mb-3">Emergency Care</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-procedures text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Operation & Surgery</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-stethoscope text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Outdoor Checkup</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-ambulance text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Ambulance Service</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-pills text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Medicine & Pharmacy</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-microscope text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Blood Testing</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
+                @empty
+                <p class="text-center">Belum ada layanan yang tersedia.</p>
+                @endforelse
             </div>
         </div>
     </div>

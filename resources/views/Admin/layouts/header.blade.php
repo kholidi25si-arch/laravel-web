@@ -102,7 +102,7 @@
         <div class="dropdown ms-2">
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
-            <img src="{{ asset('AdminAssets/images/Logo.png') }}" alt="Profile Image" class="navbar-profile-img">
+            <img src="{{ Auth::user()->profile_picture ? asset('storage/' . Auth::user()->profile_picture) : asset('AdminAssets/images/Logo.png') }}" style="object-fit:cover" alt="Profile Image" class="navbar-profile-img">
             <span class="navbar-profile-name d-none d-md-inline">{{ Auth::user()->name }} ({{ Auth::user()->role }})</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LayananKlinik;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class LayananKlinikController extends Controller
 {
@@ -16,6 +17,9 @@ class LayananKlinikController extends Controller
             'harga' => 'required|numeric|min:0',
             'durasi_menit' => 'required|integer|min:1',
             'status' => 'required|in:Tersedia,Tidak Tersedia',
+            'images' => 'nullable|array|max:5',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'hapus_gambar' => 'nullable|array',
         ];
     }
 
@@ -28,6 +32,11 @@ class LayananKlinikController extends Controller
             'date'     => ':attribute harus berupa tanggal yang valid.',
             'in'       => ':attribute tidak valid.',
             'max'      => ':attribute maksimal :max karakter.',
+            'images.max'   => 'Maksimal :max gambar sekali upload.',
+            'images.*.max' => 'Ukuran tiap gambar maksimal 2 MB.',
+            'image'    => ':attribute harus berupa gambar.',
+            'mimes'    => ':attribute harus berformat :values.',
+            'uploaded' => ':attribute gagal diupload (file terlalu besar).',
             'min'      => ':attribute minimal :min.',
         ];
     }
@@ -40,7 +49,16 @@ class LayananKlinikController extends Controller
             'harga' => 'Harga (Rp)',
             'durasi_menit' => 'Durasi (menit)',
             'status' => 'Status',
+            'images.*' => 'Gambar',
         ];
+    }
+
+    // Upload multiple file: setiap file disimpan sebagai satu baris di layanan_images
+    private function simpanGambar(Request $request, LayananKlinik $layanan): void
+    {
+        foreach ($request->file('images', []) as $file) {
+            $layanan->images()->create(['path' => $file->store('layanan', 'public')]);
+        }
     }
 
     /**
@@ -48,7 +66,7 @@ class LayananKlinikController extends Controller
      */
     public function index()
     {
-        $data['dataLayanan'] = LayananKlinik::all();
+        $data['dataLayanan'] = LayananKlinik::with('images')->get();
         return view('Admin.layanan-klinik.index', $data);
     }
 
@@ -75,7 +93,8 @@ class LayananKlinikController extends Controller
         $data['durasi_menit'] = $request->durasi_menit;
         $data['status'] = $request->status;
 
-        LayananKlinik::create($data);
+        $layanan = LayananKlinik::create($data);
+        $this->simpanGambar($request, $layanan);
 
         return redirect()->route('layanan-klinik.index')->with('success', 'Penambahan Data Berhasil!');
     }
@@ -114,6 +133,14 @@ class LayananKlinikController extends Controller
 
         $dataLayanan->update($data);
 
+        // Hapus gambar yang dicentang (hanya milik layanan ini)
+        foreach ($dataLayanan->images()->whereKey($request->input('hapus_gambar', []))->get() as $gambar) {
+            Storage::disk('public')->delete($gambar->path);
+            $gambar->delete();
+        }
+
+        $this->simpanGambar($request, $dataLayanan);
+
         return redirect()->route('layanan-klinik.index')->with('success', 'Perubahan Data Berhasil!');
     }
 
@@ -123,6 +150,7 @@ class LayananKlinikController extends Controller
     public function destroy(string $id)
     {
         $dataLayanan = LayananKlinik::findOrFail($id);
+        Storage::disk('public')->delete($dataLayanan->images->pluck('path')->all());
         $dataLayanan->delete();
 
         return redirect()->route('layanan-klinik.index')->with('success', 'Data Berhasil Dihapus!');

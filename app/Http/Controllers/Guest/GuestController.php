@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
+use App\Models\LayananKlinik;
 use App\Models\Testimoni;
 use Illuminate\Support\Facades\DB;
 
@@ -37,6 +38,9 @@ class GuestController extends Controller
             ->tampil()
             ->latest('testimoni_id')
             ->get();
+
+        // --- Layanan klinik + gambarnya (partial "services") ---
+        $data['dataLayanan'] = LayananKlinik::with('images')->where('status', 'Tersedia')->get();
 
         return view('Guest.home', $data);
     }

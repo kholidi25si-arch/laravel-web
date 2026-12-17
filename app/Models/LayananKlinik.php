@@ -19,6 +19,12 @@ class LayananKlinik extends Model
         'status',
     ];
 
+    // Relasi: satu LayananKlinik punya banyak gambar
+    public function images(): HasMany
+    {
+        return $this->hasMany(LayananImage::class, 'layanan_id', 'layanan_id');
+    }
+
     // Relasi: satu LayananKlinik punya banyak Testimoni
     public function testimoni(): HasMany
     {

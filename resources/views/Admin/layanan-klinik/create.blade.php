@@ -23,7 +23,7 @@
       <div class="col-12 mb-4">
         <div class="card border-0 shadow">
           <div class="card-body">
-            <form action="{{ route('layanan-klinik.store') }}" method="POST">
+            <form action="{{ route('layanan-klinik.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="row mb-2">
               <div class="col-md-6 mb-3">
@@ -45,6 +45,11 @@
                 <label for="durasi_menit" class="form-label">Durasi (menit)</label>
                 <input type="number" id="durasi_menit" name="durasi_menit" class="form-control @error('durasi_menit') is-invalid @enderror" value="{{ old('durasi_menit') }}" required min="0">
                 @error('durasi_menit')<div class="invalid-feedback">{{ $message }}</div>@enderror
+              </div>
+              <div class="col-12 mb-3">
+                <label for="images" class="form-label">Gambar (boleh lebih dari 1, maks. 5 file @ 2 MB)</label>
+                <input type="file" id="images" name="images[]" multiple accept="image/*" class="form-control @if($errors->has('images') || $errors->has('images.*')) is-invalid @endif">
+                <div class="invalid-feedback">{{ $errors->first('images') ?: $errors->first('images.*') }}</div>
               </div>
               <div class="col-md-6 mb-3">
                 <label for="status" class="form-label">Status</label>

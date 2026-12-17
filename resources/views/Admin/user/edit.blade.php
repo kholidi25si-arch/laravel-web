@@ -44,10 +44,18 @@
       <div class="col-12 mb-4">
         <div class="card border-0 shadow">
           <div class="card-body">
-            <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
+            <form action="{{ route('user.update', $dataUser->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="row mb-2">
+              <div class="col-12 mb-3">
+                <label for="profile_picture" class="form-label">Foto Profil (jpg/png/webp, maks. 2 MB)</label>
+                @if ($dataUser->profile_picture)
+                  <img src="{{ asset('storage/' . $dataUser->profile_picture) }}" alt="" width="90" height="90" class="rounded-circle d-block mb-2" style="object-fit:cover">
+                @endif
+                <input type="file" id="profile_picture" name="profile_picture" accept="image/*" class="form-control @error('profile_picture') is-invalid @enderror">
+                @error('profile_picture')<div class="invalid-feedback">{{ $message }}</div>@enderror
+              </div>
               <div class="col-md-6 mb-3">
                 <label for="name" class="form-label">Nama</label>
                 <input type="text" id="name" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $dataUser->name) }}">

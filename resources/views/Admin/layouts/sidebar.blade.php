@@ -68,39 +68,11 @@
           @endif
         </ul>
       </div>
-
-      <!-- Group: Pages -->
-      <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Pages</div>
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="page-blank.html" class="sidebar-menu-link" id="menu-blankpage" title="Blank Page">
-              <i class="bi bi-file-earmark"></i>
-              <span>Blank Page</span>
-            </a>
-          </li>
-          <li class="sidebar-menu-item">
-            <form action="{{ route('logout') }}" method="POST" class="m-0">
-              @csrf
-              <button type="submit" class="sidebar-menu-link w-100 border-0 bg-transparent text-start" id="menu-loginpage" title="Logout">
-                <i class="bi bi-box-arrow-in-right"></i>
-                <span>Logout</span>
-              </button>
-            </form>
-          </li>
-          <li class="sidebar-menu-item">
-            <a href="page-404.html" class="sidebar-menu-link" id="menu-404" title="404 Page">
-              <i class="bi bi-slash-circle"></i>
-              <span>Error 404</span>
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
 
     <!-- Sidebar Profile Card (Dynamic Footer) -->
     <div class="sidebar-profile">
-      <img src="{{ asset('AdminAssets/images/Logo.png') }}" alt="{{ Auth::user()->name }}" class="sidebar-profile-img"
+      <img src="{{ Auth::user()->profile_picture ? asset('storage/' . Auth::user()->profile_picture) : asset('AdminAssets/images/Logo.png') }}" style="object-fit:cover" alt="{{ Auth::user()->name }}" class="sidebar-profile-img"
         onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
       <div class="sidebar-profile-info">
         <div class="sidebar-profile-name">{{ Auth::user()->name }}</div>
