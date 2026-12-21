@@ -97,8 +97,20 @@
 }
 
 .hero-header {
-    background: url(../img/hero.jpg) top right no-repeat;
+    /* Overlay gelap di sisi kiri supaya tulisan putih tetap terbaca di atas foto */
+    background:
+        linear-gradient(90deg, rgba(4, 38, 48, .88) 0%, rgba(4, 38, 48, .68) 45%, rgba(4, 38, 48, .08) 78%),
+        url(../img/hero.jpg) center right no-repeat;
     background-size: cover;
+}
+
+@media (max-width: 991.98px) {
+    .hero-header {
+        background:
+            linear-gradient(rgba(4, 38, 48, .72), rgba(4, 38, 48, .72)),
+            url(../img/hero.jpg) center right no-repeat;
+        background-size: cover;
+    }
 }
 
 .service-item {
