@@ -76,9 +76,32 @@ class PasienHewanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data['dataPasien'] = PasienHewan::all();
+        $search = trim((string) $request->query('search', ''));
+        $status = $request->query('status');
+
+        $data['dataPasien'] = PasienHewan::query()
+            // Search: nama hewan, ras, atau nama pemilik
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_hewan', 'like', "%{$search}%")
+                      ->orWhere('ras', 'like', "%{$search}%")
+                      ->orWhere('nama_pemilik', 'like', "%{$search}%");
+                });
+            })
+            // Filter: status Rawat Jalan / Rawat Inap
+            ->when(in_array($status, ['Rawat Jalan', 'Rawat Inap'], true), function ($query) use ($status) {
+                $query->where('status', $status);
+            })
+            ->orderBy('pasien_id')
+            // Pagination: 5 data per halaman, search/filter ikut terbawa di link halaman
+            ->paginate(5)
+            ->withQueryString();
+
+        $data['search'] = $search;
+        $data['status'] = $status;
+
         return view('Admin.pasien-hewan.index', $data);
     }
 

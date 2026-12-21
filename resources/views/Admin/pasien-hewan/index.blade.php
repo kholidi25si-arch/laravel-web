@@ -28,6 +28,26 @@
       <div class="col-12 mb-4">
         <div class="card border-0 shadow mb-4">
           <div class="card-body">
+            {{-- Search + Filter status (GET, supaya bisa dipakai bersama pagination) --}}
+            <form action="{{ route('pasien-hewan.index') }}" method="GET" class="row g-2 mb-3">
+              <div class="col-md-5">
+                <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Cari nama hewan, ras, atau nama pemilik...">
+              </div>
+              <div class="col-md-3">
+                <select name="status" class="form-select">
+                  <option value="">Semua Status</option>
+                  <option value="Rawat Jalan" {{ $status == 'Rawat Jalan' ? 'selected' : '' }}>Rawat Jalan</option>
+                  <option value="Rawat Inap" {{ $status == 'Rawat Inap' ? 'selected' : '' }}>Rawat Inap</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-success text-white"><i class="bi bi-search me-1"></i> Cari</button>
+                @if ($search !== '' || $status)
+                  <a href="{{ route('pasien-hewan.index') }}" class="btn btn-secondary">Reset</a>
+                @endif
+              </div>
+            </form>
+
             <div class="table-responsive">
               <table id="table-pasien-hewan" class="table table-hover align-middle mb-0">
                 <thead class="table-light">
@@ -48,7 +68,7 @@
                 <tbody>
                   @forelse ($dataPasien as $item)
                     <tr>
-                      <td>{{ $loop->iteration }}</td>
+                      <td>{{ $dataPasien->firstItem() + $loop->index }}</td>
                       <td>{{ $item->nama_hewan }}</td>
                       <td>{{ $item->jenis_hewan }}</td>
                       <td>{{ $item->ras }}</td>
@@ -85,6 +105,14 @@
                   @endforelse
                 </tbody>
               </table>
+            </div>
+
+            {{-- Pagination --}}
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small class="text-muted">
+                Menampilkan {{ $dataPasien->firstItem() ?? 0 }} - {{ $dataPasien->lastItem() ?? 0 }} dari {{ $dataPasien->total() }} data
+              </small>
+              {{ $dataPasien->links() }}
             </div>
           </div>
         </div>

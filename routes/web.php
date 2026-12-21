@@ -49,17 +49,17 @@ Route::middleware(['checkislogin'])->group(function () {
 
     Route::prefix('admin')->group(function () {
 
-        // Hanya Admin: kelola data user
+        // Hanya Admin: kelola data user, dokter, dan jadwal praktik
         Route::middleware(['checkrole:Admin'])->group(function () {
             Route::resource('user', UserController::class);
+            Route::resource('dokter', DokterController::class);
+            Route::resource('jadwal-praktik', JadwalPraktikController::class);
         });
 
         // Admin dan Pemilik Hewan: data klinik
         Route::middleware(['checkrole:Admin,Pemilik Hewan'])->group(function () {
             Route::resource('pasien-hewan', PasienHewanController::class);
             Route::resource('layanan-klinik', LayananKlinikController::class);
-            Route::resource('dokter', DokterController::class);
-            Route::resource('jadwal-praktik', JadwalPraktikController::class);
             Route::resource('testimoni', TestimoniController::class);
         });
     });

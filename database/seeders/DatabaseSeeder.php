@@ -28,5 +28,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Pemilik Hewan', 'email' => 'pemilik@gmail.com',
             'password' => 'password123', 'role' => 'Pemilik Hewan']
         );
+
+        // Data contoh pasien hewan (untuk uji search, filter, pagination)
+        $this->call(PasienHewanSeeder::class);
     }
 }

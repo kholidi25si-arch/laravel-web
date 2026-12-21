@@ -40,6 +40,7 @@
               <span>Data Layanan Klinik</span>
             </a>
           </li>
+          @if (auth()->user()->role === 'Admin')
           <li class="sidebar-menu-item">
             <a href="{{ route('dokter.index') }}" class="sidebar-menu-link {{ request()->routeIs('dokter.*') ? 'active' : '' }}" id="menu-dokter" title="Data Dokter">
               <i class="bi bi-person-badge"></i>
@@ -52,6 +53,7 @@
               <span>Jadwal Praktik</span>
             </a>
           </li>
+          @endif
           <li class="sidebar-menu-item">
             <a href="{{ route('testimoni.index') }}" class="sidebar-menu-link {{ request()->routeIs('testimoni.*') ? 'active' : '' }}" id="menu-testimoni" title="Testimoni">
               <i class="bi bi-chat-quote"></i>
