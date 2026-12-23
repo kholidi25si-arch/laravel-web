@@ -1,71 +1,48 @@
 <!-- Appointment Start -->
-    <div id="appointment" class="container-fluid bg-primary my-5 py-5">
-        <div class="container py-5">
-            <div class="row gx-5">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <div class="mb-4">
-                        <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Appointment</h5>
-                        <h1 class="display-4">Make An Appointment For Your Family</h1>
+<div id="appointment" class="container-fluid bg-primary my-5 py-5">
+    <div class="container py-5">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h1 class="display-4">Buat Janji Temu</h1>
+                <p class="text-white">Isi formulir, lalu kirim pesannya lewat WhatsApp. Jadwal baru pasti setelah dikonfirmasi klinik.</p>
+                <p class="text-white mb-0"><i class="far fa-clock me-2"></i>{{ config('klinik.jam_buka') }}</p>
+            </div>
+            <div class="col-lg-6">
+                <form id="formJanji" class="bg-white rounded p-4 p-md-5" data-wa="{{ config('klinik.whatsapp') }}">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <select name="Layanan" class="form-select bg-light border-0" style="height:55px" required>
+                                <option value="">Pilih layanan</option>
+                                @foreach ($dataLayanan as $layanan)
+                                    <option>{{ $layanan->nama_layanan }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <select name="Dokter" class="form-select bg-light border-0" style="height:55px" required>
+                                <option value="">Pilih dokter</option>
+                                @foreach ($dataDokter as $dokter)
+                                    <option>{{ $dokter->nama_dokter }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-sm-6"><input name="Nama pemilik" class="form-control bg-light border-0" style="height:55px" placeholder="Nama Anda" required></div>
+                        <div class="col-sm-6"><input name="Nama hewan" class="form-control bg-light border-0" style="height:55px" placeholder="Nama hewan" required></div>
+                        <div class="col-sm-6"><input name="Tanggal" type="date" min="{{ now('Asia/Jakarta')->toDateString() }}" class="form-control bg-light border-0" style="height:55px" aria-label="Tanggal" required></div>
+                        <div class="col-sm-6"><input name="Jam" type="time" class="form-control bg-light border-0" style="height:55px" aria-label="Jam" required></div>
+                        <div class="col-12"><button class="btn btn-primary w-100 py-3" type="submit">Kirim lewat WhatsApp</button></div>
                     </div>
-                    <p class="text-white mb-5">Eirmod sed tempor lorem ut dolores. Aliquyam sit sadipscing kasd ipsum.
-                        Dolor ea et dolore et at sea ea at dolor, justo ipsum duo rebum sea invidunt voluptua. Eos vero
-                        eos vero ea et dolore eirmod et. Dolores diam duo invidunt lorem. Elitr ut dolores magna sit.
-                        Sea dolore sanctus sed et. Takimata takimata sanctus sed.</p>
-                    <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="#!">Find Doctor</a>
-                    <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="#!">Read More</a>
-                </div>
-                <div class="col-lg-6">
-                    <div class="bg-white text-center rounded p-5">
-                        <h1 class="mb-4">Book An Appointment</h1>
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-12 col-sm-6">
-                                    <select class="form-select bg-light border-0" style="height: 55px;">
-                                        <option selected>Choose Department</option>
-                                        <option value="1">Department 1</option>
-                                        <option value="2">Department 2</option>
-                                        <option value="3">Department 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <select class="form-select bg-light border-0" style="height: 55px;">
-                                        <option selected>Select Doctor</option>
-                                        <option value="1">Doctor 1</option>
-                                        <option value="2">Doctor 2</option>
-                                        <option value="3">Doctor 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control bg-light border-0" placeholder="Your Name"
-                                        style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="email" class="form-control bg-light border-0" placeholder="Your Email"
-                                        style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <div class="date" id="date" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"
-                                            placeholder="Date" data-target="#date" data-toggle="datetimepicker"
-                                            style="height: 55px;">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <div class="time" id="time" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"
-                                            placeholder="Time" data-target="#time" data-toggle="datetimepicker"
-                                            style="height: 55px;">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Make An
-                                        Appointment</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
-    <!-- Appointment End -->
+</div>
+<script>
+    document.getElementById('formJanji').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const baris = [...new FormData(this)].map(([k, v]) => k + ': ' + v);
+        const pesan = 'Halo KHP Vet, saya ingin membuat janji temu.\n' + baris.join('\n');
+        window.open('https://wa.me/' + this.dataset.wa + '?text=' + encodeURIComponent(pesan), '_blank');
+    });
+</script>
+<!-- Appointment End -->

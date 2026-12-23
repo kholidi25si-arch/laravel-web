@@ -2,8 +2,8 @@
     <div id="team" class="container-fluid py-5">
         <div class="container">
             <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Our Doctors</h5>
-                <h1 class="display-4">Qualified Healthcare Professionals</h1>
+                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Dokter Kami</h5>
+                <h1 class="display-4">Dokter Hewan yang Bertugas</h1>
             </div>
             @if ($dataDokter->isEmpty())
                 <p class="text-center text-muted">Data dokter belum tersedia.</p>
@@ -26,14 +26,6 @@
                                 @empty
                                     <p class="m-0 text-muted">Jadwal belum tersedia</p>
                                 @endforelse
-                            </div>
-                            <div class="d-flex mt-auto border-top p-4">
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i
-                                        class="fab fa-linkedin-in"></i></a>
                             </div>
                         </div>
                     </div>
